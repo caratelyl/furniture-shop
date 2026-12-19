@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Мебельный магазин — диаграмма базы</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", sans-serif; background: #f4f1ea; color: #2b241c; }
+    header { padding: 24px 32px 8px; }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0; color: #5c5348; }
+    .schema { display: grid; grid-template-columns: repeat(3, minmax(220px, 1fr)); gap: 16px; padding: 24px 32px; }
+    .table { background: white; border: 1px solid #d9d0c3; border-radius: 12px; overflow: hidden; }
+    .table h2 { margin: 0; padding: 10px 14px; background: #3f5c4d; color: white; font-size: 16px; }
+    .table ul { margin: 0; padding: 10px 14px 14px 28px; }
+    .links { padding: 0 32px 8px; }
+    .products { display: grid; grid-template-columns: repeat(4, minmax(180px, 1fr)); gap: 16px; padding: 8px 32px 32px; }
+    .card { background: white; border-radius: 12px; border: 1px solid #d9d0c3; padding: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .muted { color: #6d645a; font-size: 14px; }
+    .price { margin-top: 12px; font-size: 22px; font-weight: 700; }
+    .ok { color: #2f6b45; }
+    .no { color: #9a3b2f; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>База мебельного магазина</h1>
+    <p>Файл базы: sql/furniture_shop.db. Ниже связи таблиц и все товары из каталога.</p>
+  </header>
+
+  <section class="schema">
+    <article class="table">
+      <h2>product_categories</h2>
+      <ul>
+        <li>id</li>
+        <li>name</li>
+      </ul>
+    </article>
+    <article class="table">
+      <h2>products</h2>
+      <ul>
+        <li>id</li>
+        <li>category_id → product_categories.id</li>
+        <li>name, description, price</li>
+        <li>stock_quantity, is_available</li>
+      </ul>
+    </article>
+    <article class="table">
+      <h2>order_items</h2>
+      <ul>
+        <li>id</li>
+        <li>order_id → orders.id</li>
+        <li>product_id → products.id</li>
+        <li>quantity, unit_price, line_total</li>
+      </ul>
+    </article>
+    <article class="table">
+      <h2>accounts</h2>
+      <ul>
+        <li>id, email, full_name, role</li>
+        <li>phone, delivery_address</li>
+        <li>email_confirmed, is_logged_in, is_blocked</li>
+      </ul>
+    </article>
+    <article class="table">
+      <h2>orders</h2>
+      <ul>
+        <li>id</li>
+        <li>account_id → accounts.id</li>
+        <li>status_code → order_statuses.code</li>
+        <li>суммы, скидка, адрес</li>
+      </ul>
+    </article>
+    <article class="table">
+      <h2>order_statuses</h2>
+      <ul>
+        <li>code</li>
+        <li>title</li>
+        <li>sort_order</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="links">
+    <p>Категория → много товаров. Товар → много позиций заказа. Пользователь → много заказов. Заказ → много позиций.</p>
+  </section>
+
+  <section class="products">
+    <article class="card">
+      <div class="muted">Диваны</div>
+      <h3>Диван «Комфорт»</h3>
+      <div class="muted">Трёхместный диван</div>
+      <div class="price">1250.00</div>
+      <div class="ok">В наличии, остаток 5</div>
+    </article>
+    <article class="card">
+      <div class="muted">Столы</div>
+      <h3>Стол обеденный «Лофт»</h3>
+      <div class="muted">Обеденный стол из дуба</div>
+      <div class="price">780.00</div>
+      <div class="ok">В наличии, остаток 8</div>
+    </article>
+    <article class="card">
+      <div class="muted">Шкафы</div>
+      <h3>Шкаф-купе «Модерн»</h3>
+      <div class="muted">Двухдверный шкаф купе</div>
+      <div class="price">2100.00</div>
+      <div class="no">Нет в наличии, остаток 0</div>
+    </article>
+    <article class="card">
+      <div class="muted">Кресла</div>
+      <h3>Кресло «Релакс»</h3>
+      <div class="muted">Кресло с мягкой обивкой</div>
+      <div class="price">420.00</div>
+      <div class="ok">В наличии, остаток 12</div>
+    </article>
+  </section>
+</body>
+</html>
